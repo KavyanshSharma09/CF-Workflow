@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>CF Companion</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#workspace" aria-label="CF Companion workspace">
+          <span class="brand-mark" aria-hidden="true">CF</span>
+          <span>Companion</span>
+        </a>
+        <div class="topbar-actions">
+          <span class="save-state" id="save-state" role="status">Local drafts</span>
+          <button class="icon-button" id="settings-button" type="button" aria-label="Open settings">Settings</button>
+        </div>
+      </header>
+
+      <main id="workspace">
+        <section class="problem-heading" aria-labelledby="problem-name">
+          <div class="problem-heading-copy">
+            <p class="section-label" id="problem-id">No problem detected</p>
+            <h1 id="problem-name">Open a Codeforces problem</h1>
+            <a class="problem-link" id="problem-link" href="#" target="_blank" rel="noreferrer" hidden>View statement</a>
+          </div>
+          <span class="problem-limit" id="problem-limit" aria-live="polite"></span>
+        </section>
+
+        <section class="editor-section" aria-labelledby="editor-label">
+          <div class="section-toolbar">
+            <div class="toolbar-title">
+              <span class="section-label" id="editor-label">Solution draft</span>
+              <span class="draft-language" id="draft-language">Loading languages…</span>
+            </div>
+            <label class="language-control" for="language-select">
+              <span class="visually-hidden">Programming language</span>
+              <select id="language-select" aria-label="Programming language" disabled>
+                <option>Loading…</option>
+              </select>
+            </label>
+          </div>
+          <div class="editor-frame">
+            <div class="editor-gutter" aria-hidden="true"><span>1</span></div>
+            <textarea id="code-editor" aria-label="Solution code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="# Write a solution for the current problem"></textarea>
+          </div>
+          <div class="editor-footer">
+            <span id="draft-key">Drafts are saved per problem and language.</span>
+            <span id="editor-count">0 lines</span>
+          </div>
+        </section>
+
+        <section class="testing-section" aria-labelledby="testing-title">
+          <div class="testing-heading">
+            <div>
+              <p class="section-label">Test bench</p>
+              <h2 id="testing-title">Check your output</h2>
+            </div>
+            <span class="service-note">Runs on Judge0</span>
+          </div>
+
+          <div class="tab-list" role="tablist" aria-label="Test bench views">
+            <button class="tab-button is-active" id="tab-samples" type="button" role="tab" aria-selected="true" aria-controls="panel-samples" data-tab="samples">Samples <span id="sample-count">0</span></button>
+            <button class="tab-button" id="tab-custom" type="button" role="tab" aria-selected="false" aria-controls="panel-custom" data-tab="custom">Custom <span id="custom-count">0</span></button>
+            <button class="tab-button" id="tab-results" type="button" role="tab" aria-selected="false" aria-controls="panel-results" data-tab="results">Results</button>
+          </div>
+
+          <div class="test-panels">
+            <div class="test-panel" id="panel-samples" role="tabpanel" aria-labelledby="tab-samples">
+              <div id="sample-list" class="case-list"></div>
+            </div>
+            <div class="test-panel" id="panel-custom" role="tabpanel" aria-labelledby="tab-custom" hidden>
+              <div class="panel-actions">
+                <p class="panel-hint">Keep your own inputs with this problem.</p>
+                <button class="text-button" id="add-case-button" type="button">Add test</button>
+              </div>
+              <div id="custom-list" class="case-list"></div>
+            </div>
+            <div class="test-panel" id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden>
+              <div id="result-list" class="result-list" aria-live="polite">
+                <p class="empty-state">Run a sample or custom test to see its output here.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="run-bar">
+            <p class="privacy-note">Code is sent to Judge0 only when you run it.</p>
+            <div class="run-actions">
+              <button class="secondary-button" id="run-samples-button" type="button" disabled>Run samples</button>
+              <button class="primary-button" id="run-all-button" type="button" disabled>Run all</button>
+              <button class="secondary-button cancel-button" id="cancel-button" type="button" hidden>Cancel</button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="app-footer"><span>Testing is local practice, not an official Codeforces verdict.</span></footer>
+    </div>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="settings-form" id="settings-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-label">Workspace preferences</p>
+            <h2 id="settings-title">Settings</h2>
+          </div>
+          <button class="icon-button close-button" value="cancel" aria-label="Close settings">Close</button>
+        </div>
+        <label class="setting-row" for="exact-output">
+          <span><strong>Exact whitespace</strong><small>Compare spaces and final newlines exactly.</small></span>
+          <input id="exact-output" type="checkbox">
+        </label>
+        <label class="setting-row range-row" for="font-size">
+          <span><strong>Editor text size</strong><small><span id="font-size-value">14</span> px</small></span>
+          <input id="font-size" type="range" min="12" max="18" step="1" value="14">
+        </label>
+        <p class="settings-disclosure">Code execution uses the public Judge0 CE service. Avoid sending secrets or private credentials in source code.</p>
+        <button class="primary-button save-settings-button" id="save-settings-button" value="save" type="submit">Save settings</button>
+      </form>
+    </dialog>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

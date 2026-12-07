@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "CF Companion",
+  "version": "0.1.0",
+  "description": "A focused Codeforces workspace for drafts, test cases, and local result comparison.",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "activeTab",
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://codeforces.com/*",
+    "https://www.codeforces.com/*",
+    "https://ce.judge0.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open CF Companion"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codeforces.com/*",
+        "https://www.codeforces.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
